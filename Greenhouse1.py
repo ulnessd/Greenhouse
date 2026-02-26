@@ -1,9 +1,16 @@
 import sys
-import os
-os.environ["PYQTGRAPH_QT_LIB"] = "PySide6"
 import numpy as np
+
+# A QGuiApplication must exist before pyqtgraph is imported, because pyqtgraph 
+# instantiates global QColor objects which will cause a segmentation fault in PySide6.
+from PySide6.QtWidgets import QApplication
+if not QApplication.instance():
+    app_instance = QApplication(sys.argv)
+else:
+    app_instance = QApplication.instance()
+
 import pyqtgraph as pg
-from PySide6.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout, 
+from PySide6.QtWidgets import (QMainWindow, QWidget, QVBoxLayout, 
                                QHBoxLayout, QLabel, QSlider, QPushButton, QFormLayout, QComboBox, QCheckBox)
 from PySide6.QtCore import Qt
 
@@ -279,8 +286,7 @@ class MainWindow(QMainWindow):
         self.stats_label.setText(f"Heater Energy Used (72h): {model.heater_kwh:.2f} kWh")
 
 if __name__ == "__main__":
-    app = QApplication(sys.argv)
     window = MainWindow()
     window.show()
-    sys.exit(app.exec())
+    sys.exit(app_instance.exec())
 
