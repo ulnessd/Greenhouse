@@ -4,6 +4,10 @@ import numpy as np
 # A QGuiApplication must exist before pyqtgraph is imported, because pyqtgraph 
 # instantiates global QColor objects which will cause a segmentation fault in PySide6.
 from PySide6.QtWidgets import QApplication
+import PySide6
+if not hasattr(PySide6, "__version__"):
+    PySide6.__version__ = "unknown"
+
 if not QApplication.instance():
     app_instance = QApplication(sys.argv)
 else:
